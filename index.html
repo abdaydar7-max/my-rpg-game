@@ -1,12 +1,203 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моя RPG-игра</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legends of Eternia</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 75% 35%, #68131d 0%, transparent 35%),
+      linear-gradient(120deg, #080608, #1b0b10 55%, #080608);
+    color: #eee0d5;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7%;
+    position: relative;
+    isolation: isolate;
+}
+
+.screen::before {
+    content: " ";
+    position: absolute;
+    z-index: -1;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    right: 15%;
+    top: 12%;
+    background: radial-gradient(circle, #ff7770 0%, #b51c29 32%, #5b0711 60%, transparent 72%);
+    box-shadow: 0 0 100px #a31524;
+}
+
+.screen::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(90deg, #080608 0%, transparent 75%),
+      linear-gradient(0deg, #080608 0%, transparent 45%);
+}
+
+.castle {
+    position: absolute;
+    z-index: -1;
+    right: 7%;
+    bottom: 0;
+    font-size: clamp(160px, 28vw, 380px);
+    opacity: .2;
+    filter: grayscale(1);
+    user-select: none;
+}
+
+.menu {
+    width: min(460px, 100%);
+    animation: appear 1.5s ease;
+}
+
+.logo {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: .95;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #d6c6ba;
+    text-shadow: 3px 4px 0 #5d1018, 0 0 30px #b51c29;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.logo span {
+    display: block;
+    color: #bd2936;
+    font-size: 1.15em;
+}
+
+.subtitle {
+    color: #b48b83;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 65px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    color: #d9c8bd;
+    background: linear-gradient(90deg, #130b0d, #281014, #130b0d);
+    border: 1px solid #593039;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    color: white;
+    border-color: #ed3947;
+    background: linear-gradient(90deg, #410c15, #8e1826, #410c15);
+    box-shadow: 0 0 22px #a51b2c;
+    transform: translateX(7px);
+}
+
+.version {
+    position: absolute;
+    right: 25px;
+    top: 25px;
+    color: #8d7774;
+    font-size: 12px;
+}
+
+footer {
+    position: absolute;
+    bottom: 30px;
+    left: 7%;
+    color: #876c6b;
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 600px) {
+    .screen { padding: 8%; }
+    .screen::before {
+        width: 260px;
+        height: 260px;
+        right: -10%;
+        top: 10%;
+    }
+    .subtitle { margin-bottom: 40px; }
+    button { padding: 15px; }
+}
+</style>
 </head>
 <body>
-    <h1>Добро пожаловать в мою RPG!</h1>
-    <p>Скоро здесь появится наша игра.</p>
+<main class="screen">
+    <div class="castle">♜</div>
+    <div class="version">VERSION 0.1.0</div>
+
+    <section class="menu">
+        <div class="logo">
+            LEGENDS
+            <span>OF ETERNIA</span>
+        </div>
+
+        <div class="subtitle">A NEW ADVENTURE BEGINS</div>
+
+        <div class="buttons">
+            <button onclick="newGame()">✦ НОВАЯ ИГРА</button>
+            <button onclick="continueGame()">Продолжить</button>
+            <button onclick="settings()">Настройки</button>
+            <button onclick="authors()">Авторы</button>
+            <button onclick="exitGame()">Выход</button>
+        </div>
+    </section>
+
+    <footer>THE WORLD IS WAITING FOR YOU</footer>
+</main>
+
+<script>
+function newGame() {
+    alert("Скоро здесь начнётся создание персонажа!");
+}
+
+function continueGame() {
+    alert("Сохранений пока нет.");
+}
+
+function settings() {
+    alert("Настройки появятся в следующем обновлении.");
+}
+
+function authors() {
+    alert("Создатель: Abdaydar7-max");
+}
+
+function exitGame() {
+    alert("Спасибо за посещение Legends of Eternia!");
+}
+</script>
 </body>
 </html>
