@@ -1,0 +1,207 @@
+
+/* ===== LEGENDS OF ETERNIA — DARK FANTASY MENU ===== */
+
+body {
+    background:
+        radial-gradient(circle at 65% 35%, #70101b 0%, transparent 30%),
+        radial-gradient(ellipse at center, #26090e 0%, #090608 75%);
+    overflow: hidden;
+}
+
+/* Кровавая луна */
+.screen::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: clamp(260px, 35vw, 480px);
+    height: clamp(260px, 35vw, 480px);
+    border-radius: 50%;
+    right: 17%;
+    top: 7%;
+
+    background:
+        radial-gradient(circle at 40% 35%,
+            #ff9b87 0%,
+            #d83b38 25%,
+            #9b101b 55%,
+            #39050d 78%,
+            transparent 100%);
+
+    box-shadow:
+        0 0 45px #a51b29,
+        0 0 110px #6d0c19;
+}
+
+/* Затемнение фона */
+.screen::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    background:
+        linear-gradient(90deg,
+            #080608 0%,
+            rgba(8, 6, 8, .8) 25%,
+            transparent 75%),
+        linear-gradient(0deg,
+            #080608 0%,
+            transparent 55%);
+}
+
+/* Силуэт замка вместо шахматной фигуры */
+.castle {
+    font-size: 0 !important;
+    width: clamp(300px, 43vw, 650px);
+    height: clamp(350px, 65vh, 650px);
+
+    right: 5%;
+    bottom: -5%;
+
+    opacity: .42;
+    filter: grayscale(1);
+
+    background:
+        linear-gradient(#100b0d, #100b0d);
+
+    clip-path: polygon(
+        15% 100%,
+        15% 68%,
+        20% 68%,
+        20% 48%,
+        27% 48%,
+        27% 35%,
+        32% 35%,
+        32% 20%,
+        36% 8%,
+        40% 20%,
+        40% 42%,
+        45% 42%,
+        45% 30%,
+        50% 18%,
+        55% 30%,
+        55% 42%,
+        61% 42%,
+        61% 53%,
+        68% 53%,
+        68% 35%,
+        73% 22%,
+        78% 35%,
+        78% 60%,
+        86% 60%,
+        86% 100%
+    );
+}
+
+/* Положение меню */
+.menu {
+    position: relative;
+    z-index: 2;
+    width: min(460px, 100%);
+    animation: appear 1.5s ease;
+}
+
+/* Название игры */
+.logo {
+    color: #e5d8d0;
+    text-shadow:
+        0 0 15px #a51c2c,
+        3px 4px 0 #450912;
+
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: #bd2936;
+    text-shadow: 0 0 20px #b51c29;
+}
+
+/* Подзаголовок */
+.subtitle {
+    color: #c1a5a0;
+    letter-spacing: 5px;
+    margin-bottom: 55px;
+}
+
+/* Кнопки меню */
+.buttons {
+    gap: 5px;
+}
+
+.buttons button {
+    position: relative;
+    padding: 17px 25px;
+    text-align: left;
+
+    color: #c8bcb9;
+    background: rgba(12, 9, 11, .65);
+
+    border: 1px solid rgba(160, 112, 112, .22);
+    border-left: 2px solid transparent;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+
+    transition: .35s ease;
+}
+
+/* Подсветка при наведении */
+.buttons button:hover {
+    color: #fff;
+    background: linear-gradient(
+        90deg,
+        rgba(100, 12, 25, .85),
+        rgba(35, 10, 15, .65)
+    );
+
+    border-color: #a52a39;
+    border-left: 3px solid #d43a49;
+
+    box-shadow:
+        0 0 20px rgba(180, 25, 45, .25),
+        inset 0 0 20px rgba(150, 20, 35, .12);
+
+    transform: translateX(9px);
+}
+
+/* Версия игры */
+.version {
+    color: #a58b89;
+    letter-spacing: 2px;
+}
+
+/* Нижняя надпись */
+footer {
+    color: #a58b89;
+    letter-spacing: 5px;
+}
+
+/* Адаптация для телефона */
+@media(max-width: 600px) {
+    .screen {
+        padding: 8%;
+    }
+
+    .screen::before {
+        width: 250px;
+        height: 250px;
+        right: -15%;
+        top: 8%;
+    }
+
+    .castle {
+        width: 300px;
+        height: 380px;
+        right: -15%;
+    }
+
+    .subtitle {
+        margin-bottom: 35px;
+    }
+
+    .buttons button {
+        padding: 15px;
+        font-size: 15px;
+    }
+}
