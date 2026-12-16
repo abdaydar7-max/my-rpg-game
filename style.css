@@ -208,5 +208,5 @@ footer {
 .screen {
     background:
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)),
-        url("./background.webp") center center / cover no-repeat;
+        url("./background.png") center center / cover no-repeat;
 }
