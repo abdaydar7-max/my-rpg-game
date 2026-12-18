@@ -133,3 +133,8 @@ footer {
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)),
         url("./background.png") center center / cover no-repeat;
 }
+
+/* Удаление красного пятна */
+.screen::before {
+    display: none !important;
+}
