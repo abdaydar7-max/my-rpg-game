@@ -3,630 +3,310 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090609">
 <title>Legends of Eternia</title>
+
 <style>
-:root {
-  --bg: #090609;
-  --panel: rgba(15, 10, 13, .92);
-  --panel-soft: rgba(26, 14, 18, .86);
-  --line: rgba(180, 90, 94, .30);
-  --red: #b82b3a;
-  --red-bright: #ed5360;
-  --gold: #c9a76b;
-  --text: #eadfd8;
-  --muted: #a99591;
-  --green: #6fa77b;
+* {
+    box-sizing: border-box;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Georgia, 'Times New Roman', serif;
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 75% 35%, #68131d 0%, transparent 35%),
+        linear-gradient(120deg, #080608, #1b0b10 55%, #080608);
+    color: #eee0d5;
+    font-family: Georgia, serif;
+    overflow: hidden;
 }
-button, input { font: inherit; }
-button { cursor: pointer; }
-#app { min-height: 100vh; }
-.world {
-  min-height: 100vh;
-  position: relative;
-  isolation: isolate;
-  background:
-    linear-gradient(90deg, rgba(5,4,6,.88) 0%, rgba(5,4,6,.57) 48%, rgba(5,4,6,.72) 100%),
-    linear-gradient(0deg, rgba(5,4,6,.9), transparent 55%),
-    url('./background.png') center / cover fixed no-repeat,
-    #090609;
-}
-.world::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 70% 35%, transparent 0%, rgba(0,0,0,.18) 68%, rgba(0,0,0,.55) 100%);
-}
-.view { display: none; min-height: 100vh; }
-.view.active { display: flex; }
-.center-view { align-items: center; justify-content: center; padding: 34px 20px; }
-.panel {
-  background: linear-gradient(145deg, rgba(23,14,18,.96), rgba(8,7,9,.96));
-  border: 1px solid var(--line);
-  box-shadow: 0 18px 70px rgba(0,0,0,.55), inset 0 0 35px rgba(120,25,38,.06);
-  border-radius: 4px;
-}
-.eyebrow { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: 11px; }
-.muted { color: var(--muted); }
-.brand { font-size: clamp(38px, 7vw, 72px); line-height: .94; letter-spacing: 3px; margin: 15px 0; text-transform: uppercase; text-shadow: 0 0 24px rgba(174,30,46,.55), 3px 4px #28090e; }
-.brand span { display: block; color: var(--red-bright); font-size: 1.08em; }
-.menu-panel { width: min(520px, 100%); padding: clamp(28px, 5vw, 52px); text-align: center; }
-.menu-subtitle { color: #b99c94; letter-spacing: 5px; font-size: 11px; margin: 22px 0 42px; }
-.button-stack { display: grid; gap: 11px; }
-.btn {
-  border: 1px solid rgba(180,103,107,.42);
-  background: linear-gradient(90deg, rgba(27,13,17,.96), rgba(57,17,25,.92), rgba(27,13,17,.96));
-  color: #e7d8d1;
-  padding: 14px 20px;
-  letter-spacing: 1.5px;
-  transition: .2s ease;
-  border-radius: 2px;
-}
-.btn:hover:not(:disabled) { color: white; border-color: var(--red-bright); box-shadow: 0 0 20px rgba(184,43,58,.28); transform: translateY(-1px); }
-.btn:disabled { opacity: .4; cursor: not-allowed; }
-.btn.primary { background: linear-gradient(90deg, #54101b, #9d1c2b, #54101b); border-color: #c43b49; }
-.btn.secondary { background: rgba(15,11,13,.75); }
-.btn.small { padding: 9px 13px; font-size: 12px; }
-.menu-foot { color: #907975; font-size: 10px; letter-spacing: 4px; margin-top: 40px; }
-.version { position: fixed; top: 18px; right: 22px; color: #9f8984; font-size: 11px; letter-spacing: 2px; }
 
-/* Character creation */
-.creation-panel { width: min(920px, 100%); padding: clamp(22px, 4vw, 42px); }
-.section-title { margin: 8px 0 7px; font-size: clamp(27px, 4vw, 40px); font-weight: normal; }
-.section-intro { color: var(--muted); margin: 0 0 25px; line-height: 1.6; }
-.field-label { display: block; color: var(--gold); letter-spacing: 2px; font-size: 12px; margin: 20px 0 9px; }
-.text-input { width: 100%; padding: 13px 14px; color: var(--text); background: rgba(0,0,0,.38); border: 1px solid var(--line); outline: none; }
-.text-input:focus { border-color: var(--red-bright); }
-.class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 24px; }
-.class-card { text-align: left; min-height: 170px; padding: 16px; background: rgba(0,0,0,.28); color: var(--text); border: 1px solid var(--line); }
-.class-card.selected { border-color: var(--red-bright); background: rgba(104,19,32,.28); box-shadow: inset 0 0 25px rgba(184,43,58,.12); }
-.class-card .class-icon { font-size: 30px; display: block; margin-bottom: 10px; }
-.class-card strong { display: block; color: #f0dfd6; margin-bottom: 7px; letter-spacing: 1px; }
-.class-card small { color: var(--muted); line-height: 1.5; display: block; }
-.class-stats { color: var(--gold); font-size: 11px; margin-top: 10px; }
-.form-actions { display: flex; gap: 12px; margin-top: 22px; }
-.form-actions .btn { flex: 1; }
-
-/* Game interface */
-.game-view { flex-direction: column; padding: 18px clamp(14px, 3vw, 42px) 28px; gap: 17px; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 18px; background: rgba(8,7,9,.88); border: 1px solid var(--line); }
-.small-brand { color: #e5d7cf; letter-spacing: 2px; font-size: 17px; white-space: nowrap; }
-.small-brand span { color: var(--red-bright); }
-.player-summary { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; color: var(--muted); font-size: 12px; }
-.player-summary strong { color: var(--text); }
-.navbar { display: flex; gap: 8px; flex-wrap: wrap; }
-.navbar .btn { padding: 10px 15px; font-size: 12px; }
-.game-content { width: min(1150px, 100%); margin: 0 auto; flex: 1; }
-.content-heading { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: 8px 0 18px; }
-.content-heading h1 { font-size: clamp(27px, 4vw, 42px); font-weight: normal; margin: 5px 0 0; }
-.content-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, .8fr); gap: 16px; }
-.story-panel, .side-panel { padding: clamp(20px, 3vw, 30px); }
-.story-panel h2, .side-panel h2 { font-weight: normal; margin: 6px 0 12px; font-size: 25px; }
-.story-panel p { color: #c0aeaa; line-height: 1.7; }
-.location-art { min-height: 190px; display: grid; place-items: center; margin: 20px 0; border: 1px solid rgba(190,100,105,.18); background: radial-gradient(ellipse at center, rgba(116,24,37,.34), rgba(0,0,0,.25) 68%), linear-gradient(135deg, rgba(28,16,19,.3), rgba(0,0,0,.45)); }
-.location-art span { font-size: 75px; filter: drop-shadow(0 0 20px rgba(180,35,48,.35)); }
-.quest-line { padding: 13px 15px; border-left: 2px solid var(--gold); background: rgba(0,0,0,.25); color: #d7c6bb; line-height: 1.5; margin: 18px 0; }
-.stat-row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0 7px; color: var(--muted); font-size: 12px; }
-.bar { height: 9px; background: #241519; border: 1px solid rgba(190,100,105,.22); overflow: hidden; }
-.bar > i { display: block; height: 100%; width: 50%; background: linear-gradient(90deg, #7d1625, #e34b58); transition: width .25s; }
-.bar.xp > i { background: linear-gradient(90deg, #8b6934, #e1c17c); }
-.stat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-.stat-box { padding: 12px; background: rgba(0,0,0,.25); border: 1px solid rgba(180,90,94,.16); }
-.stat-box small { display: block; color: var(--muted); font-size: 10px; letter-spacing: 1px; }
-.stat-box strong { display: block; margin-top: 6px; color: var(--gold); font-size: 18px; }
-
-/* Battle */
-.battle-panel { padding: clamp(18px, 3vw, 30px); }
-.battle-arena { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 18px 0; }
-.combatant { min-height: 215px; padding: 20px; background: rgba(0,0,0,.3); border: 1px solid var(--line); text-align: center; }
-.combatant.enemy { background: radial-gradient(ellipse at center top, rgba(116,20,34,.3), rgba(0,0,0,.32)); }
-.combatant .portrait { font-size: 62px; display: block; margin: 5px 0 10px; filter: drop-shadow(0 0 13px rgba(193,43,58,.28)); }
-.combatant h3 { margin: 5px 0 12px; font-weight: normal; }
-.combatant .bar { margin-top: 10px; }
-.battle-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 16px 0; }
-.battle-actions .btn { padding: 14px 8px; font-size: 12px; letter-spacing: .5px; }
-.battle-log { min-height: 95px; max-height: 150px; overflow: auto; padding: 14px 16px; background: rgba(0,0,0,.38); border: 1px solid rgba(180,90,94,.2); color: #c5b3ad; line-height: 1.6; font-size: 13px; }
-.battle-log p { margin: 3px 0; }
-.reward { color: var(--gold); margin: 18px 0; font-size: 15px; }
-
-/* Character / inventory pages */
-.info-panel { padding: clamp(20px, 3vw, 32px); }
-.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
-.info-tile { padding: 16px; background: rgba(0,0,0,.28); border: 1px solid rgba(180,90,94,.18); }
-.info-tile small { display: block; color: var(--muted); }
-.info-tile strong { display: block; margin-top: 8px; color: var(--gold); font-size: 22px; }
-.inventory-item { display: flex; align-items: center; justify-content: space-between; padding: 15px; margin-top: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.25); gap: 15px; }
-.inventory-item strong { display: block; margin-bottom: 4px; }
-.inventory-item small { color: var(--muted); }
-.notice { color: var(--gold); min-height: 20px; font-size: 12px; margin-top: 10px; }
-
-@media (max-width: 760px) {
-  .class-grid { grid-template-columns: 1fr; }
-  .class-card { min-height: unset; }
-  .content-grid { grid-template-columns: 1fr; }
-  .battle-actions { grid-template-columns: 1fr 1fr; }
-  .topbar { align-items: flex-start; flex-direction: column; }
-  .player-summary { justify-content: flex-start; }
-  .info-grid { grid-template-columns: 1fr 1fr; }
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7%;
+    position: relative;
+    isolation: isolate;
 }
-@media (max-width: 480px) {
-  .battle-arena { grid-template-columns: 1fr; }
-  .form-actions { flex-direction: column; }
-  .version { display: none; }
-  .content-heading { align-items: flex-start; flex-direction: column; }
-  .menu-subtitle { letter-spacing: 3px; }
+
+/* Фоновая картинка и затемнение */
+.screen::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        linear-gradient(90deg, #080608 0%, transparent 75%),
+        linear-gradient(0deg, #080608 0%, transparent 45%);
+}
+
+/* Огненные частицы */
+#embers {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.menu {
+    width: min(460px, 100%);
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+.logo {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: .95;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #d6c6ba;
+    text-shadow: 3px 4px 0 #5d1018, 0 0 30px #b51c29;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.logo span {
+    display: block;
+    color: #bd2936;
+    font-size: 1.15em;
+}
+
+.subtitle {
+    color: #b48b83;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 65px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+button {
+    width: 100%;
+    padding: 18px;
+    color: #d9c8bd;
+    background: linear-gradient(90deg, #130b0d, #281014, #130b0d);
+    border: 1px solid #593039;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    color: white;
+    border-color: #ed3947;
+    background: linear-gradient(90deg, #410c15, #8e1826, #410c15);
+    box-shadow: 0 0 22px #a51b2c;
+    transform: translateX(7px);
+}
+
+.version {
+    position: absolute;
+    right: 25px;
+    top: 25px;
+    color: #8d7774;
+    font-size: 12px;
+    z-index: 2;
+}
+
+footer {
+    position: absolute;
+    bottom: 30px;
+    left: 7%;
+    color: #876c6b;
+    letter-spacing: 5px;
+    font-size: 11px;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .screen {
+        padding: 8%;
+    }
+
+    .subtitle {
+        margin-bottom: 40px;
+    }
+
+    button {
+        padding: 15px;
+    }
 }
 </style>
+
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div class="world">
-  <div class="version">EARLY ACCESS · 0.1.0</div>
-  <main id="app" aria-live="polite"></main>
-</div>
+
+<main class="screen">
+
+    <canvas id="embers"></canvas>
+
+    <div class="version">VERSION 0.1.0</div>
+
+    <section class="menu">
+
+        <div class="logo">
+            LEGENDS
+            <span>OF ETERNIA</span>
+        </div>
+
+        <div class="subtitle">
+            A NEW ADVENTURE BEGINS
+        </div>
+
+        <div class="buttons">
+            <button onclick="newGame()">✦ НОВАЯ ИГРА</button>
+            <button onclick="continueGame()">Продолжить</button>
+            <button onclick="settings()">Настройки</button>
+            <button onclick="authors()">Авторы</button>
+            <button onclick="exitGame()">Выход</button>
+        </div>
+
+    </section>
+
+    <footer>THE WORLD IS WAITING FOR YOU</footer>
+
+</main>
+
 <script>
-'use strict';
-
-const SAVE_KEY = 'legendsOfEterniaSave_v1';
-const app = document.getElementById('app');
-
-const classes = {
-  warrior: { name: 'Воин', icon: '⚔️', description: 'Крепкий боец. Выдерживает больше ударов и наносит уверенный урон.', maxHp: 120, attack: 13, defense: 5, special: 24 },
-  ranger:  { name: 'Следопыт', icon: '🏹', description: 'Быстрый и точный. Сбалансированные здоровье и сила атаки.', maxHp: 100, attack: 16, defense: 3, special: 27 },
-  mage:    { name: 'Маг', icon: '🔮', description: 'Повелевает древней магией. Мало здоровья, но мощные атаки.', maxHp: 85, attack: 19, defense: 2, special: 32 }
-};
-
-let game = {
-  screen: 'menu',
-  selectedClass: 'warrior',
-  hero: null,
-  battle: null,
-  lastReward: null,
-  notice: ''
-};
-
-function loadSave() {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) return null;
-    const data = JSON.parse(raw);
-    if (!data || !data.hero || !classes[data.hero.classId]) return null;
-    return data;
-  } catch (error) {
-    console.warn('Не удалось загрузить сохранение:', error);
-    return null;
-  }
+function newGame() {
+    alert("Скоро здесь начнётся создание персонажа!");
 }
 
-function saveGame() {
-  if (!game.hero) return;
-  try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ hero: game.hero }));
-  } catch (error) {
-    console.warn('Не удалось сохранить игру:', error);
-    game.notice = 'Браузер не разрешил сохранить прогресс.';
-  }
+function continueGame() {
+    alert("Сохранений пока нет.");
 }
 
-function safeText(value) {
-  return String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[char]));
+function settings() {
+    alert("Настройки появятся в следующем обновлении.");
 }
 
-function setScreen(screen) {
-  game.screen = screen;
-  render();
+function authors() {
+    alert("Создатель: Abdaydar7-max");
 }
 
-function xpNeeded() {
-  return game.hero ? game.hero.level * 100 : 100;
+function exitGame() {
+    alert("Спасибо за посещение Legends of Eternia!");
 }
 
-function renderMenu() {
-  const hasSave = !!loadSave();
-  return `
-    <section class="view center-view active">
-      <div class="panel menu-panel">
-        <div class="eyebrow">Тёмное фэнтези · ролевая игра</div>
-        <h1 class="brand">Legends <span>of Eternia</span></h1>
-        <div class="menu-subtitle">МИР ЖДЁТ СВОЕГО ГЕРОЯ</div>
-        <div class="button-stack">
-          <button class="btn primary" data-action="new-game">✦ Новая игра</button>
-          <button class="btn" data-action="continue-game" ${hasSave ? '' : 'disabled'}>Продолжить</button>
-          <button class="btn secondary" data-action="settings">Настройки</button>
-          <button class="btn secondary" data-action="authors">Авторы</button>
-        </div>
-        <div class="menu-foot">THE WORLD IS WAITING FOR YOU</div>
-      </div>
-    </section>`;
+/* =================================
+   FIRE PARTICLES - SMOOTH VERSION
+================================= */
+
+const canvas = document.getElementById("embers");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
-function renderCreation() {
-  const selected = game.selectedClass;
-  return `
-    <section class="view center-view active">
-      <div class="panel creation-panel">
-        <div class="eyebrow">Глава I · Начало пути</div>
-        <h1 class="section-title">Создание героя</h1>
-        <p class="section-intro">Назови своего героя и выбери путь. От этого зависят его начальные характеристики и стиль боя.</p>
-        <form id="create-form">
-          <label class="field-label" for="hero-name">ИМЯ ГЕРОЯ</label>
-          <input class="text-input" id="hero-name" name="heroName" maxlength="18" placeholder="Например, Эйден" autocomplete="off" required>
-          <div class="field-label">ВЫБЕРИ КЛАСС</div>
-          <div class="class-grid">
-            ${Object.entries(classes).map(([id, c]) => `
-              <button type="button" class="class-card ${selected === id ? 'selected' : ''}" data-class="${id}" aria-pressed="${selected === id}">
-                <span class="class-icon">${c.icon}</span><strong>${c.name}</strong><small>${c.description}</small>
-                <div class="class-stats">❤️ ${c.maxHp} · ⚔ ${c.attack} · 🛡 ${c.defense}</div>
-              </button>`).join('')}
-          </div>
-          <div class="form-actions">
-            <button type="button" class="btn secondary" data-action="to-menu">Назад</button>
-            <button type="submit" class="btn primary">Начать приключение</button>
-          </div>
-        </form>
-      </div>
-    </section>`;
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+// Создание частиц
+function createParticle(randomPosition = false) {
+    const h = canvas.clientHeight;
+
+    return {
+        x: Math.random() * canvas.clientWidth,
+        y: randomPosition ? Math.random() * h : h + 15,
+        size: Math.random() * 2 + 0.8,
+        speed: Math.random() * 0.7 + 0.8,
+        drift: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.5 + 0.4,
+        flicker: Math.random() * 0.015 + 0.005
+    };
 }
 
-function header() {
-  const h = game.hero;
-  const xp = Math.min(100, Math.round(h.xp / xpNeeded() * 100));
-  const hp = Math.max(0, Math.round(h.hp / h.maxHp * 100));
-  return `
-    <header class="topbar">
-      <div class="small-brand">LEGENDS <span>OF ETERNIA</span></div>
-      <div class="player-summary">
-        <span><strong>${safeText(h.name)}</strong> · ${classes[h.classId].name}</span>
-        <span>Уровень <strong>${h.level}</strong></span>
-        <span>Золото <strong>${h.gold} 🪙</strong></span>
-      </div>
-    </header>
-    <nav class="navbar" aria-label="Игровое меню">
-      <button class="btn ${game.screen === 'hub' ? 'primary' : ''}" data-action="camp">Приключение</button>
-      <button class="btn ${game.screen === 'character' ? 'primary' : ''}" data-action="character">Персонаж</button>
-      <button class="btn ${game.screen === 'inventory' ? 'primary' : ''}" data-action="inventory">Инвентарь</button>
-      <button class="btn" data-action="menu">Главное меню</button>
-    </nav>`;
+// Количество частиц
+for (let i = 0; i < 65; i++) {
+    particles.push(createParticle(true));
 }
 
-function sidebar() {
-  const h = game.hero;
-  const hp = Math.max(0, Math.min(100, h.hp / h.maxHp * 100));
-  const xp = Math.max(0, Math.min(100, h.xp / xpNeeded() * 100));
-  return `
-    <aside class="panel side-panel">
-      <div class="eyebrow">Состояние героя</div>
-      <h2>${safeText(h.name)}</h2>
-      <div class="stat-row"><span>Здоровье</span><strong>${h.hp} / ${h.maxHp}</strong></div>
-      <div class="bar"><i style="width:${hp}%"></i></div>
-      <div class="stat-row"><span>Опыт</span><strong>${h.xp} / ${xpNeeded()}</strong></div>
-      <div class="bar xp"><i style="width:${xp}%"></i></div>
-      <div class="stat-list">
-        <div class="stat-box"><small>АТАКА</small><strong>${h.attack}</strong></div>
-        <div class="stat-box"><small>ЗАЩИТА</small><strong>${h.defense}</strong></div>
-        <div class="stat-box"><small>ЗОЛОТО</small><strong>${h.gold}</strong></div>
-        <div class="stat-box"><small>ПОБЕДЫ</small><strong>${h.wins}</strong></div>
-      </div>
-    </aside>`;
-}
+// Анимация
+function animateFire() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
 
-function renderHub() {
-  return `<section class="view game-view active">
-    ${header()}
-    <div class="game-content">
-      <div class="content-heading"><div><div class="eyebrow">Этерния · Северные земли</div><h1>Забытые руины</h1></div><div class="muted">Глава I: Первый след</div></div>
-      <div class="content-grid">
-        <section class="panel story-panel">
-          <div class="eyebrow">Текущая локация</div>
-          <h2>Порог древнего мира</h2>
-          <p>За последними деревьями старого леса возвышаются руины, пережившие падение древнего королевства. Ветер шепчет среди треснувших колонн, а из глубины доносится металлический скрежет.</p>
-          <div class="location-art"><span>🏚️</span></div>
-          <div class="quest-line"><strong>Задание:</strong> Разведай руины и одолей стража, охраняющего проход.</div>
-          <button class="btn primary" data-action="start-battle">⚔ Отправиться к руинам</button>
-          <div class="notice">${safeText(game.notice || 'Побеждай противников, получай опыт и золото. Прогресс сохраняется автоматически.')}</div>
-        </section>
-        ${sidebar()}
-      </div>
-    </div>
-  </section>`;
-}
+    ctx.clearRect(0, 0, w, h);
 
-function renderCharacter() {
-  const h = game.hero;
-  const c = classes[h.classId];
-  return `<section class="view game-view active">
-    ${header()}
-    <div class="game-content">
-      <div class="content-heading"><div><div class="eyebrow">Летопись героя</div><h1>Персонаж</h1></div></div>
-      <section class="panel info-panel">
-        <div class="eyebrow">${c.icon} ${c.name}</div>
-        <h2 class="section-title">${safeText(h.name)}</h2>
-        <p class="muted">Путь героя только начинается. Каждая победа приближает его к разгадке тайн Этернии.</p>
-        <div class="info-grid">
-          <div class="info-tile"><small>УРОВЕНЬ</small><strong>${h.level}</strong></div>
-          <div class="info-tile"><small>ЗДОРОВЬЕ</small><strong>${h.hp} / ${h.maxHp}</strong></div>
-          <div class="info-tile"><small>АТАКА</small><strong>${h.attack}</strong></div>
-          <div class="info-tile"><small>ЗАЩИТА</small><strong>${h.defense}</strong></div>
-          <div class="info-tile"><small>ОПЫТ</small><strong>${h.xp} / ${xpNeeded()}</strong></div>
-          <div class="info-tile"><small>ПОБЕДЫ</small><strong>${h.wins}</strong></div>
-        </div>
-      </section>
-    </div>
-  </section>`;
-}
+    particles.forEach((p, i) => {
 
-function renderInventory() {
-  const h = game.hero;
-  return `<section class="view game-view active">
-    ${header()}
-    <div class="game-content">
-      <div class="content-heading"><div><div class="eyebrow">Снаряжение и припасы</div><h1>Инвентарь</h1></div></div>
-      <section class="panel info-panel">
-        <h2>Предметы</h2>
-        <div class="inventory-item"><div><strong>🧪 Малое зелье здоровья</strong><small>Восстанавливает 35 единиц здоровья во время боя.</small></div><strong>× ${h.potions}</strong></div>
-        <p class="muted">Пока это всё, что удалось собрать. Новые предметы появятся в следующих приключениях.</p>
-      </section>
-    </div>
-  </section>`;
-}
+        // Плавное движение вверх
+        p.y -= p.speed;
+        p.x += p.drift;
 
-function renderBattle() {
-  const b = game.battle;
-  const h = game.hero;
-  const pHp = Math.max(0, h.hp / h.maxHp * 100);
-  const eHp = Math.max(0, b.enemyHp / b.enemyMaxHp * 100);
-  return `<section class="view game-view active">
-    ${header()}
-    <div class="game-content">
-      <div class="content-heading"><div><div class="eyebrow">Столкновение</div><h1>Бой у древних руин</h1></div><div class="muted">Ход героя</div></div>
-      <section class="panel battle-panel">
-        <div class="battle-arena">
-          <div class="combatant">
-            <div class="eyebrow">ТВОЙ ГЕРОЙ</div><span class="portrait">${classes[h.classId].icon}</span>
-            <h3>${safeText(h.name)}</h3><div class="bar"><i style="width:${pHp}%"></i></div>
-            <div class="stat-row"><span>Здоровье</span><strong>${h.hp} / ${h.maxHp}</strong></div>
-          </div>
-          <div class="combatant enemy">
-            <div class="eyebrow">ПРОТИВНИК</div><span class="portrait">👹</span>
-            <h3>${b.enemyName}</h3><div class="bar"><i style="width:${eHp}%"></i></div>
-            <div class="stat-row"><span>Здоровье</span><strong>${b.enemyHp} / ${b.enemyMaxHp}</strong></div>
-          </div>
-        </div>
-        <div class="eyebrow">ТВОЁ ДЕЙСТВИЕ</div>
-        <div class="battle-actions">
-          <button class="btn primary" data-action="attack">⚔ Обычная атака</button>
-          <button class="btn" data-action="special">✦ Сильный удар</button>
-          <button class="btn" data-action="guard">🛡 Защищаться</button>
-          <button class="btn" data-action="potion" ${h.potions <= 0 || h.hp >= h.maxHp ? 'disabled' : ''}>🧪 Зелье (${h.potions})</button>
-        </div>
-        <div class="battle-log" id="battle-log">${b.log.map(line => `<p>${safeText(line)}</p>`).join('')}</div>
-        <div class="notice">${b.guarding ? 'Ты приготовился блокировать следующую атаку.' : 'Выбери действие. После твоего хода противник ответит атакой.'}</div>
-      </section>
-    </div>
-  </section>`;
-}
+        // Лёгкое мерцание
+        p.alpha += (Math.random() - 0.5) * p.flicker;
+        p.alpha = Math.max(0.3, Math.min(0.9, p.alpha));
 
-function renderResult(isVictory) {
-  const h = game.hero;
-  const reward = game.lastReward;
-  return `<section class="view center-view active">
-    <div class="panel menu-panel">
-      <div class="eyebrow">${isVictory ? 'Победа' : 'Поражение'}</div>
-      <h1 class="section-title">${isVictory ? 'Страж повержен' : 'Герой пал в бою'}</h1>
-      <p class="section-intro">${isVictory ? 'Путь в глубину руин теперь открыт. Но впереди тебя ждут новые опасности.' : 'Даже великие герои терпят поражения. Восстанови силы и попробуй снова.'}</p>
-      ${isVictory && reward ? `<div class="reward">Получено: +${reward.xp} опыта · +${reward.gold} золота</div>` : ''}
-      <div class="button-stack">
-        <button class="btn primary" data-action="camp">${isVictory ? 'Вернуться в лагерь' : 'Вернуться в лагерь'}</button>
-        ${!isVictory ? '<button class="btn" data-action="retry">Попробовать снова</button>' : ''}
-      </div>
-    </div>
-  </section>`;
-}
+        // Огненное свечение
+        const glow = ctx.createRadialGradient(
+            p.x, p.y, 0,
+            p.x, p.y, p.size * 5
+        );
 
-function renderSimplePage(title, text, buttons) {
-  return `<section class="view center-view active"><div class="panel menu-panel"><div class="eyebrow">Legends of Eternia</div><h1 class="section-title">${title}</h1><p class="section-intro">${text}</p><div class="button-stack">${buttons}</div></div></section>`;
-}
+        glow.addColorStop(
+            0,
+            `rgba(255,220,130,${p.alpha})`
+        );
 
-function render() {
-  if (!game.hero && !['menu', 'creation', 'settings', 'authors', 'exit'].includes(game.screen)) game.screen = 'menu';
-  const views = {
-    menu: renderMenu,
-    creation: renderCreation,
-    hub: renderHub,
-    character: renderCharacter,
-    inventory: renderInventory,
-    battle: renderBattle,
-    victory: () => renderResult(true),
-    defeat: () => renderResult(false),
-    settings: () => renderSimplePage('Настройки', 'В этой ранней версии настройки пока минимальны. Сохранение прогресса работает автоматически в этом браузере.', '<button class="btn secondary" data-action="to-menu">Назад в меню</button>'),
-    authors: () => renderSimplePage('Авторы', 'Проект Legends of Eternia. Создание мира и разработка: Abdaydar7-max.', '<button class="btn secondary" data-action="to-menu">Назад в меню</button>'),
-    exit: () => renderSimplePage('До встречи, герой', 'В браузерной версии нельзя закрыть вкладку по нажатию кнопки, но твой прогресс сохранён.', '<button class="btn primary" data-action="to-menu">Вернуться в меню</button>')
-  };
-  app.innerHTML = (views[game.screen] || renderMenu)();
-}
+        glow.addColorStop(
+            0.4,
+            `rgba(255,100,20,${p.alpha * 0.6})`
+        );
 
-function beginBattle() {
-  const h = game.hero;
-  const levelBonus = Math.max(0, h.level - 1) * 8;
-  game.battle = {
-    enemyName: h.wins === 0 ? 'Проклятый страж' : 'Страж руин',
-    enemyMaxHp: 65 + levelBonus + h.wins * 8,
-    enemyHp: 65 + levelBonus + h.wins * 8,
-    enemyAttack: 10 + Math.floor(h.wins * 1.5) + Math.max(0, h.level - 1),
-    guarding: false,
-    log: ['Из тумана выходит древний страж. Бой начинается!']
-  };
-  game.notice = '';
-  setScreen('battle');
-}
+        glow.addColorStop(
+            1,
+            "rgba(255,30,0,0)"
+        );
 
-function addLog(line) {
-  game.battle.log.push(line);
-  if (game.battle.log.length > 7) game.battle.log.shift();
-}
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 5, 0, Math.PI * 2);
+        ctx.fill();
 
-function enemyTurn() {
-  const h = game.hero;
-  const b = game.battle;
-  let damage = Math.max(2, b.enemyAttack + Math.floor(Math.random() * 5) - 2 - h.defense);
-  if (b.guarding) {
-    damage = Math.max(1, Math.ceil(damage / 2));
-    b.guarding = false;
-    addLog(`Ты отразил часть удара. Получено урона: ${damage}.`);
-  } else {
-    addLog(`Страж атакует. Получено урона: ${damage}.`);
-  }
-  h.hp = Math.max(0, h.hp - damage);
-  if (h.hp <= 0) {
-    saveGame();
-    game.screen = 'defeat';
-  }
-}
-
-function winBattle() {
-  const h = game.hero;
-  h.wins += 1;
-  h.gold += 15;
-  h.xp += 35;
-  game.lastReward = { xp: 35, gold: 15 };
-  let levelUps = 0;
-  while (h.xp >= xpNeeded()) {
-    h.xp -= xpNeeded();
-    h.level += 1;
-    h.maxHp += 10;
-    h.attack += 2;
-    h.defense += 1;
-    h.hp = h.maxHp;
-    levelUps += 1;
-  }
-  if (levelUps) game.lastReward.levelUps = levelUps;
-  saveGame();
-  game.screen = 'victory';
-}
-
-function performBattleAction(action) {
-  const h = game.hero;
-  const b = game.battle;
-  if (!b || game.screen !== 'battle') return;
-
-  if (action === 'attack') {
-    const damage = h.attack + Math.floor(Math.random() * 6);
-    b.enemyHp = Math.max(0, b.enemyHp - damage);
-    addLog(`Ты наносишь ${damage} урона.`);
-  } else if (action === 'special') {
-    const damage = classes[h.classId].special + Math.floor(Math.random() * 7) + h.level;
-    b.enemyHp = Math.max(0, b.enemyHp - damage);
-    addLog(`Ты используешь особый приём и наносишь ${damage} урона!`);
-  } else if (action === 'guard') {
-    b.guarding = true;
-    addLog('Ты принимаешь защитную стойку. Следующий удар будет слабее.');
-  } else if (action === 'potion') {
-    if (h.potions <= 0 || h.hp >= h.maxHp) return;
-    const before = h.hp;
-    h.hp = Math.min(h.maxHp, h.hp + 35);
-    h.potions -= 1;
-    addLog(`Ты выпил зелье и восстановил ${h.hp - before} здоровья.`);
-  }
-
-  if (b.enemyHp <= 0) {
-    winBattle();
-  } else {
-    enemyTurn();
-    saveGame();
-  }
-  render();
-}
-
-app.addEventListener('click', event => {
-  const classButton = event.target.closest('[data-class]');
-  if (classButton) {
-    const previousName = document.getElementById('hero-name')?.value || '';
-    game.selectedClass = classButton.dataset.class;
-    render();
-    const newNameInput = document.getElementById('hero-name');
-    if (newNameInput) newNameInput.value = previousName;
-    return;
-  }
-  const button = event.target.closest('[data-action]');
-  if (!button || button.disabled) return;
-  const action = button.dataset.action;
-  switch (action) {
-    case 'new-game': game.selectedClass = 'warrior'; setScreen('creation'); break;
-    case 'continue-game': {
-      const saved = loadSave();
-      if (saved) {
-        game.hero = saved.hero;
-        game.notice = '';
-        if (game.hero.hp <= 0) {
-          game.hero.hp = Math.ceil(game.hero.maxHp * 0.5);
-          game.notice = 'Ты пришёл в себя в лагере и восстановил половину здоровья.';
-          saveGame();
+        // Возвращение частицы после выхода за экран
+        if (p.y < -30) {
+            particles[i] = createParticle(false);
         }
-        setScreen('hub');
-      }
-      break;
-    }
-    case 'to-menu': setScreen('menu'); break;
-    case 'settings': setScreen('settings'); break;
-    case 'authors': setScreen('authors'); break;
-    case 'menu': setScreen('menu'); break;
-    case 'camp':
-      if (game.hero && game.hero.hp <= 0) {
-        game.hero.hp = Math.ceil(game.hero.maxHp * 0.5);
-        game.notice = 'Ты пришёл в себя в лагере и восстановил половину здоровья.';
-      } else {
-        game.notice = '';
-      }
-      saveGame();
-      setScreen('hub');
-      break;
-    case 'character': setScreen('character'); break;
-    case 'inventory': setScreen('inventory'); break;
-    case 'start-battle': beginBattle(); break;
-    case 'attack': case 'special': case 'guard': case 'potion': performBattleAction(action); break;
-    case 'retry': game.hero.hp = Math.max(1, Math.ceil(game.hero.maxHp * .7)); saveGame(); beginBattle(); break;
-  }
-});
+    });
 
-app.addEventListener('submit', event => {
-  if (event.target.id !== 'create-form') return;
-  event.preventDefault();
-  const nameInput = document.getElementById('hero-name');
-  const name = (nameInput.value || '').trim().replace(/[<>]/g, '').slice(0, 18);
-  if (!name) {
-    nameInput.focus();
-    return;
-  }
-  const c = classes[game.selectedClass];
-  game.hero = {
-    name,
-    classId: game.selectedClass,
-    level: 1,
-    xp: 0,
-    hp: c.maxHp,
-    maxHp: c.maxHp,
-    attack: c.attack,
-    defense: c.defense,
-    gold: 0,
-    potions: 2,
-    wins: 0
-  };
-  game.battle = null;
-  game.lastReward = null;
-  game.notice = '';
-  saveGame();
-  setScreen('hub');
-});
+    requestAnimationFrame(animateFire);
+}
 
-render();
+animateFire();
+
 </script>
+
 </body>
 </html>
