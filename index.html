@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -31,7 +32,7 @@ body {
     isolation: isolate;
 }
 
-/* Фоновая картинка */
+/* Фоновая картинка и затемнение */
 .screen::after {
     content: "";
     position: absolute;
@@ -213,7 +214,7 @@ function exitGame() {
 }
 
 /* =================================
-   FIRE PARTICLES ANIMATION
+   FIRE PARTICLES - SMOOTH VERSION
 ================================= */
 
 const canvas = document.getElementById("embers");
@@ -233,24 +234,27 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-function createParticle() {
+// Создание частиц
+function createParticle(randomPosition = false) {
+    const h = canvas.clientHeight;
+
     return {
         x: Math.random() * canvas.clientWidth,
-        y: canvas.clientHeight + Math.random() * 100,
-        size: Math.random() * 2.5 + 0.7,
-        speed: Math.random() * 0.8 + 0.3,
-        drift: (Math.random() - 0.5) * 0.7,
-        alpha: Math.random() * 0.7 + 0.2,
-        life: Math.random() * 150 + 100
+        y: randomPosition ? Math.random() * h : h + 15,
+        size: Math.random() * 2 + 0.8,
+        speed: Math.random() * 0.7 + 0.8,
+        drift: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.5 + 0.4,
+        flicker: Math.random() * 0.015 + 0.005
     };
 }
 
+// Количество частиц
 for (let i = 0; i < 65; i++) {
-    let p = createParticle();
-    p.y = Math.random() * canvas.clientHeight;
-    particles.push(p);
+    particles.push(createParticle(true));
 }
 
+// Анимация
 function animateFire() {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -258,10 +262,16 @@ function animateFire() {
     ctx.clearRect(0, 0, w, h);
 
     particles.forEach((p, i) => {
+
+        // Плавное движение вверх
         p.y -= p.speed;
         p.x += p.drift;
-        p.life--;
 
+        // Лёгкое мерцание
+        p.alpha += (Math.random() - 0.5) * p.flicker;
+        p.alpha = Math.max(0.3, Math.min(0.9, p.alpha));
+
+        // Огненное свечение
         const glow = ctx.createRadialGradient(
             p.x, p.y, 0,
             p.x, p.y, p.size * 5
@@ -273,8 +283,8 @@ function animateFire() {
         );
 
         glow.addColorStop(
-            0.3,
-            `rgba(255,90,20,${p.alpha * 0.6})`
+            0.4,
+            `rgba(255,100,20,${p.alpha * 0.6})`
         );
 
         glow.addColorStop(
@@ -287,8 +297,9 @@ function animateFire() {
         ctx.arc(p.x, p.y, p.size * 5, 0, Math.PI * 2);
         ctx.fill();
 
-        if (p.life <= 0 || p.y < -20) {
-            particles[i] = createParticle();
+        // Возвращение частицы после выхода за экран
+        if (p.y < -30) {
+            particles[i] = createParticle(false);
         }
     });
 
