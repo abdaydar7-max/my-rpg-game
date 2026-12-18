@@ -8,28 +8,6 @@ body {
     overflow: hidden;
 }
 
-/* Кровавая луна */
-.screen::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: clamp(260px, 35vw, 480px);
-    height: clamp(260px, 35vw, 480px);
-    border-radius: 50%;
-    right: 17%;
-    top: 7%;
-
-    background:
-        radial-gradient(circle at 40% 35%,
-            #ff9b87 0%,
-            #d83b38 25%,
-            #9b101b 55%,
-            #39050d 78%,
-            transparent 100%);
-
-    box-shadow:
-        0 0 45px #a51b29,
-        0 0 110px #6d0c19;
 }
 
 /* Затемнение фона */
@@ -49,48 +27,6 @@ body {
             transparent 55%);
 }
 
-/* Силуэт замка вместо шахматной фигуры */
-.castle {
-    font-size: 0 !important;
-    width: clamp(300px, 43vw, 650px);
-    height: clamp(350px, 65vh, 650px);
-
-    right: 5%;
-    bottom: -5%;
-
-    opacity: .42;
-    filter: grayscale(1);
-
-    background:
-        linear-gradient(#100b0d, #100b0d);
-
-    clip-path: polygon(
-        15% 100%,
-        15% 68%,
-        20% 68%,
-        20% 48%,
-        27% 48%,
-        27% 35%,
-        32% 35%,
-        32% 20%,
-        36% 8%,
-        40% 20%,
-        40% 42%,
-        45% 42%,
-        45% 30%,
-        50% 18%,
-        55% 30%,
-        55% 42%,
-        61% 42%,
-        61% 53%,
-        68% 53%,
-        68% 35%,
-        73% 22%,
-        78% 35%,
-        78% 60%,
-        86% 60%,
-        86% 100%
-    );
 }
 
 /* Положение меню */
