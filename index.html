@@ -5,15 +5,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Legends of Eternia</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     min-height: 100vh;
     background:
-      radial-gradient(ellipse at 75% 35%, #68131d 0%, transparent 35%),
-      linear-gradient(120deg, #080608, #1b0b10 55%, #080608);
+        radial-gradient(ellipse at 75% 35%, #68131d 0%, transparent 35%),
+        linear-gradient(120deg, #080608, #1b0b10 55%, #080608);
     color: #eee0d5;
     font-family: Georgia, serif;
     overflow: hidden;
@@ -28,29 +31,31 @@ body {
     isolation: isolate;
 }
 
+/* Фоновая картинка */
 .screen::after {
     content: "";
     position: absolute;
     z-index: -1;
     inset: 0;
     background:
-      linear-gradient(90deg, #080608 0%, transparent 75%),
-      linear-gradient(0deg, #080608 0%, transparent 45%);
+        linear-gradient(90deg, #080608 0%, transparent 75%),
+        linear-gradient(0deg, #080608 0%, transparent 45%);
 }
 
-.castle {
+/* Огненные частицы */
+#embers {
     position: absolute;
-    z-index: -1;
-    right: 7%;
-    bottom: 0;
-    font-size: clamp(160px, 28vw, 380px);
-    opacity: .2;
-    filter: grayscale(1);
-    user-select: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
 }
 
 .menu {
     width: min(460px, 100%);
+    position: relative;
+    z-index: 2;
     animation: appear 1.5s ease;
 }
 
@@ -111,6 +116,7 @@ button:hover {
     top: 25px;
     color: #8d7774;
     font-size: 12px;
+    z-index: 2;
 }
 
 footer {
@@ -120,38 +126,56 @@ footer {
     color: #876c6b;
     letter-spacing: 5px;
     font-size: 11px;
+    z-index: 2;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media(max-width: 600px) {
-    .screen { padding: 8%; }
-    .screen::before {
-        width: 260px;
-        height: 260px;
-        right: -10%;
-        top: 10%;
+    .screen {
+        padding: 8%;
     }
-    .subtitle { margin-bottom: 40px; }
-    button { padding: 15px; }
+
+    .subtitle {
+        margin-bottom: 40px;
+    }
+
+    button {
+        padding: 15px;
+    }
 }
 </style>
-    <link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <main class="screen">
+
+    <canvas id="embers"></canvas>
+
     <div class="version">VERSION 0.1.0</div>
 
     <section class="menu">
+
         <div class="logo">
             LEGENDS
             <span>OF ETERNIA</span>
         </div>
 
-        <div class="subtitle">A NEW ADVENTURE BEGINS</div>
+        <div class="subtitle">
+            A NEW ADVENTURE BEGINS
+        </div>
 
         <div class="buttons">
             <button onclick="newGame()">✦ НОВАЯ ИГРА</button>
@@ -160,9 +184,11 @@ footer {
             <button onclick="authors()">Авторы</button>
             <button onclick="exitGame()">Выход</button>
         </div>
+
     </section>
 
     <footer>THE WORLD IS WAITING FOR YOU</footer>
+
 </main>
 
 <script>
@@ -185,6 +211,93 @@ function authors() {
 function exitGame() {
     alert("Спасибо за посещение Legends of Eternia!");
 }
+
+/* =================================
+   FIRE PARTICLES ANIMATION
+================================= */
+
+const canvas = document.getElementById("embers");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = canvas.clientWidth * dpr;
+    canvas.height = canvas.clientHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createParticle() {
+    return {
+        x: Math.random() * canvas.clientWidth,
+        y: canvas.clientHeight + Math.random() * 100,
+        size: Math.random() * 2.5 + 0.7,
+        speed: Math.random() * 0.8 + 0.3,
+        drift: (Math.random() - 0.5) * 0.7,
+        alpha: Math.random() * 0.7 + 0.2,
+        life: Math.random() * 150 + 100
+    };
+}
+
+for (let i = 0; i < 65; i++) {
+    let p = createParticle();
+    p.y = Math.random() * canvas.clientHeight;
+    particles.push(p);
+}
+
+function animateFire() {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    ctx.clearRect(0, 0, w, h);
+
+    particles.forEach((p, i) => {
+        p.y -= p.speed;
+        p.x += p.drift;
+        p.life--;
+
+        const glow = ctx.createRadialGradient(
+            p.x, p.y, 0,
+            p.x, p.y, p.size * 5
+        );
+
+        glow.addColorStop(
+            0,
+            `rgba(255,220,130,${p.alpha})`
+        );
+
+        glow.addColorStop(
+            0.3,
+            `rgba(255,90,20,${p.alpha * 0.6})`
+        );
+
+        glow.addColorStop(
+            1,
+            "rgba(255,30,0,0)"
+        );
+
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0 || p.y < -20) {
+            particles[i] = createParticle();
+        }
+    });
+
+    requestAnimationFrame(animateFire);
+}
+
+animateFire();
+
 </script>
+
 </body>
 </html>
