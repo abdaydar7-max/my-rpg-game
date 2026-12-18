@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Создание персонажа — Legends of Eternia</title>
+  <link rel="stylesheet" href="character-creator.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="character-creator.js"></script>
+</head>
+<body>
+  <main class="creator">
+    <header class="topbar">
+      <a class="back-link" href="index.html">← В ГЛАВНОЕ МЕНЮ</a>
+      <div class="brand">LEGENDS <span>OF ETERNIA</span></div>
+      <div class="step-label">СОЗДАНИЕ ПЕРСОНАЖА</div>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel appearance-panel">
+        <div class="panel-heading">
+          <span class="ornament">✦</span>
+          <div>
+            <h1>Внешность</h1>
+            <p>Создай своего героя</p>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <label class="section-title">ПОЛ</label>
+          <div class="segmented">
+            <button class="segment active" data-gender="male">Мужской</button>
+            <button class="segment" data-gender="female">Женский</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <label class="section-title">ЦВЕТ КОЖИ</label>
+          <div class="swatches" id="skin-swatches">
+            <button class="swatch selected" data-color="#e7b98f" style="--swatch:#e7b98f" aria-label="Светлая кожа"></button>
+            <button class="swatch" data-color="#c98d65" style="--swatch:#c98d65" aria-label="Смуглая кожа"></button>
+            <button class="swatch" data-color="#986344" style="--swatch:#986344" aria-label="Тёмная кожа"></button>
+            <button class="swatch" data-color="#70452f" style="--swatch:#70452f" aria-label="Очень тёмная кожа"></button>
+            <button class="swatch" data-color="#edc9a8" style="--swatch:#edc9a8" aria-label="Фарфоровая кожа"></button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <label class="section-title" for="hair-style">ПРИЧЁСКА</label>
+          <select id="hair-style">
+            <option value="short">Короткая</option>
+            <option value="long">Длинная</option>
+            <option value="mohawk">Ирокез</option>
+            <option value="bald">Без волос</option>
+          </select>
+        </div>
+
+        <div class="control-section">
+          <label class="section-title">ЦВЕТ ВОЛОС</label>
+          <div class="swatches" id="hair-swatches">
+            <button class="swatch selected" data-color="#332018" style="--swatch:#332018" aria-label="Чёрный"></button>
+            <button class="swatch" data-color="#70452b" style="--swatch:#70452b" aria-label="Каштановый"></button>
+            <button class="swatch" data-color="#c49a54" style="--swatch:#c49a54" aria-label="Блонд"></button>
+            <button class="swatch" data-color="#a83c2e" style="--swatch:#a83c2e" aria-label="Рыжий"></button>
+            <button class="swatch" data-color="#aaa9a5" style="--swatch:#aaa9a5" aria-label="Седой"></button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <label class="section-title" for="beard-style">БОРОДА</label>
+          <select id="beard-style">
+            <option value="none">Без бороды</option>
+            <option value="short">Короткая</option>
+            <option value="full">Полная</option>
+          </select>
+          <p class="hint">Борода доступна только мужскому персонажу.</p>
+        </div>
+      </aside>
+
+      <section class="preview-panel">
+        <div class="preview-caption">
+          <span>ПРЕДПРОСМОТР</span>
+          <span class="drag-hint">Зажми и вращай · Колёсико — масштаб</span>
+        </div>
+        <div id="character-view">
+          <div class="loading" id="loading">Загрузка 3D-сцены…</div>
+        </div>
+        <div class="preview-bottom">
+          <span>✦</span><span>ГЕРОЙ ЭТЕРНИИ</span><span>✦</span>
+        </div>
+      </section>
+
+      <aside class="panel identity-panel">
+        <div class="panel-heading">
+          <span class="ornament">✦</span>
+          <div>
+            <h2>Личность</h2>
+            <p>Имя твоей легенды</p>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <label class="section-title" for="character-name">ИМЯ ПЕРСОНАЖА</label>
+          <input id="character-name" type="text" maxlength="16" placeholder="Например, Арден" autocomplete="off">
+          <div class="name-counter"><span id="name-count">0</span>/16</div>
+        </div>
+
+        <div class="identity-note">
+          <span class="note-icon">✧</span>
+          <p>В Этернии нет предначертанных классов. Твой путь определят решения, навыки и экипировка.</p>
+        </div>
+
+        <div class="identity-spacer"></div>
+        <button class="create-button" id="create-character">СОЗДАТЬ ПЕРСОНАЖА</button>
+        <button class="back-button" onclick="location.href='index.html'">НАЗАД</button>
+        <p class="save-status" id="save-status">Внешность будет сохранена на этом устройстве.</p>
+      </aside>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
